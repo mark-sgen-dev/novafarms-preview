@@ -1,0 +1,215 @@
+/* Home: "Things Are Looking Up". Section classes are prefixed h- . */
+
+/* 1 hero: the sun over the farm rows becomes the Nova star */
+.h-hero{position:relative;isolation:isolate;min-height:max(680px,100svh);display:flex;align-items:center;color:var(--white);overflow:hidden;background:var(--navy)}
+/* the canvas is never shorter than the hero (min-height 680px = 1219px wide at this aspect ratio): on windows under
+   680px tall it was only the window's height and left a strip with no picture at the top of the hero. min-height
+   covers a hero its text makes taller than 680px (320px-wide phones: 711px; enlarged text): the box grows and the
+   picture and video inside cover it (object-fit) */
+.h-hero__canvas{position:absolute;left:50%;top:50%;width:max(100vw,100svh * 1.7917,1219px);min-height:100%;aspect-ratio:2752/1536;translate:-50% calc(-50% + var(--py,0px));z-index:-3}
+.h-hero__canvas picture,.h-hero__canvas img,.h-hero__canvas video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h-hero__canvas video{opacity:0;transition:opacity 1.2s}
+.h-hero__canvas video.on{opacity:1}
+.h-hero__scrim{position:absolute;inset:0;z-index:-2;background:linear-gradient(100deg,var(--navy-86) 0%,var(--navy-62) 34%,var(--navy-10) 62%,var(--navy-00) 80%),linear-gradient(0deg,var(--night-75) 0%,var(--night-00) 30%)}
+.h-hero__star{position:absolute;left:50.6%;top:31%;width:clamp(90px,10vw,170px);translate:-50% calc(-50% + var(--sy,0px));z-index:-1;filter:drop-shadow(0 0 28px var(--lime-75)) drop-shadow(0 0 60px var(--sun-55));animation:starrise 2.2s var(--out) .3s both}
+.h-hero__star svg{width:100%;height:auto;animation:starspin 26s linear infinite}
+@keyframes starrise{from{translate:-50% 220%;opacity:0;scale:.3}}
+@keyframes starspin{to{transform:rotate(360deg)}}
+.h-hero__t{position:relative;padding:calc(var(--hh) + 40px) 0 120px;width:min(100% - 2*var(--g),var(--wrap));margin-inline:auto}
+.h-hero__t>div{max-width:min(760px,62vw)}
+.h-hero__plate{display:inline-flex;align-items:center;gap:12px;margin:0 0 26px;padding:10px 18px 10px 10px;border-radius:var(--r-pill);background:var(--navy-55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--white-18)}
+.h-hero__plate svg{width:28px;height:28px;color:var(--lime);flex:none}
+.h-hero__plate h1{margin:0;font:700 clamp(.95rem,1.1vw,1.1rem)/1.25 var(--ui);letter-spacing:.04em;text-transform:none}
+.h-hero__say{font:900 var(--fs-mega)/.9 var(--disp);text-transform:uppercase;letter-spacing:-.02em;margin:0;text-shadow:0 8px 40px var(--night-45)}
+.h-hero__say .acc{color:var(--lime)}
+.h-hero__sub{font:500 clamp(1rem,1.2vw,1.2rem)/1.5 var(--ui);letter-spacing:.02em;margin:24px 0 0;max-width:40ch;color:var(--text-on-dark)}
+.h-hero__bar{position:absolute;left:0;right:0;bottom:0;z-index:1;border-top:1px solid var(--white-16);background:var(--night-45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.h-hero__bar ul{list-style:none;margin:0 auto;padding:0;width:min(100% - 2*var(--g),var(--wrap));display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+.h-hero__bar li{flex:1 0 auto}
+.h-hero__bar a{display:grid;gap:4px;padding:16px 16px 16px 0;text-decoration:none;font:500 .8125rem/1.2 var(--ui);color:var(--muted-on-dark);white-space:nowrap}
+.h-hero__bar b{color:var(--white);font:800 .9rem/1 var(--disp);text-transform:uppercase}
+.h-hero__bar a:hover b{color:var(--lime)}
+.h-hero__pause{position:absolute;right:var(--g);bottom:96px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--white-40);background:var(--night-40);color:var(--white);cursor:pointer;display:none;place-items:center}
+.h-hero__pause.on{display:grid}
+.h-hero__pause svg{width:16px;height:16px}
+
+/* 2 shop by category: words on the left, the object rises on a sunrise disk */
+.h-cats{overflow:hidden}
+.h-cats__g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);align-items:center}
+.h-cats__l{list-style:none;margin:28px 0 0;padding:0;counter-reset:c}
+.h-cats__l a{position:relative;display:flex;align-items:baseline;gap:16px;padding:6px 0;min-height:44px;text-decoration:none;font:900 clamp(1.5rem,2.9vw,2.7rem)/1.02 var(--disp);text-transform:uppercase;color:var(--navy-32);transition:color .35s,padding .5s var(--out)}
+.h-cats__l a::before{counter-increment:c;content:counter(c,decimal-leading-zero);font:700 .8rem/1 var(--ui);letter-spacing:.1em;color:var(--ink-2);translate:0 -.9em}
+.h-cats__l a.on,.h-cats__l a:hover,.h-cats__l a:focus-visible{color:var(--navy);padding-left:18px}
+.h-cats__l a .ico{width:.6em;height:.6em;color:var(--field);opacity:0;scale:.2;transition:opacity .3s,scale .5s var(--spring)}
+.h-cats__l a.on .ico{opacity:1;scale:1}
+.h-cats__more{margin-top:22px}
+.h-cats__stage{position:relative;aspect-ratio:1/1;max-width:40rem;width:100%;justify-self:center}
+.h-cats__sun{position:absolute;inset:8% 0 0;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--sunburst);overflow:hidden;box-shadow:inset 0 -40px 60px -30px color-mix(in srgb,var(--sun-3) 50%,transparent)}
+/* the rays turn about their own origin, the middle of the dome's base: the layer is a circle centred there and wider
+   than the dome is tall, so it covers the whole dome at every angle (a dome-sized box turning about its middle left
+   the dome's lower sides without rays, behind a moving straight edge) */
+.h-cats__sun::after{content:"";position:absolute;left:50%;top:100%;width:220%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:repeating-conic-gradient(from 0deg at 50% 50%,var(--white-22) 0 4deg,transparent 4deg 12deg);animation:rays 40s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+.h-cats__ground{position:absolute;left:-6%;right:-6%;bottom:-2px;height:16%;background:var(--field);border-radius:50% 50% 0 0/40% 40% 0 0}
+.h-cats__o{position:absolute;inset:6% 8% 12%;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:end center;text-decoration:none;opacity:0;translate:0 60px;scale:.9;transition:opacity .45s,translate .7s var(--out),scale .7s var(--spring);pointer-events:none}
+.h-cats__o.on{opacity:1;translate:0 0;scale:1;pointer-events:auto}
+.h-cats__o img{max-height:100%;width:auto;max-width:100%;filter:drop-shadow(0 30px 28px var(--navy-38))}
+.h-cats__go{position:absolute;right:4%;top:10%;width:118px;height:118px;border-radius:50%;background:var(--navy);color:var(--white);display:grid;place-content:center;text-align:center;font:700 .8125rem/1.15 var(--ui);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;rotate:-10deg;transition:rotate .6s var(--spring),scale .4s}
+.h-cats__go b{display:block;font:800 .95rem/1 var(--disp);color:var(--lime);margin-top:4px}
+.h-cats__go:hover{rotate:0deg;scale:1.06}
+.h-cats__extra{margin-top:30px}
+
+/* 3 creed: three lines over the farm */
+.h-creed{position:relative;isolation:isolate;min-height:min(100svh,920px);display:grid;align-items:center;color:var(--white);overflow:hidden}
+/* parallax: the photo reaches 12% of the band's height past each edge, and the scroll shift could ask for more (131px
+   at 1920x1080), showing a strip with no photo at the band's top or bottom. The shift stops at 9.5% of the photo's
+   own height (11.8% of the band's) */
+.h-creed__bg{position:absolute;inset:-12% 0;z-index:-2;translate:0 clamp(-9.5%,var(--py,0px),9.5%)}
+.h-creed__bg img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) brightness(.62)}
+.h-creed::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--navy-85),var(--navy-25) 70%)}
+.h-creed__star{width:64px;margin-bottom:26px;color:var(--lime)}
+.h-creed__l{margin:0;font:900 clamp(2.1rem,5.6vw,5.6rem)/.96 var(--disp);text-transform:uppercase;letter-spacing:-.015em}
+.h-creed__l span{display:block}
+.h-creed__l span:nth-child(2){color:var(--lime)}
+.js .h-creed__l:not(.in) span{opacity:0;translate:-60px 0}
+.js .h-creed__l:not(.in) span:nth-child(2){translate:60px 0}
+.h-creed__l span{transition:opacity .9s var(--out) calc(var(--i)*160ms),translate 1.1s var(--out) calc(var(--i)*160ms)}
+
+/* 4 story: one compact paper card, the text beside the store photo (the photo fills the card's height).
+   The card sits close above the Everyday Thanks banner (owner request: a small gap between the two). Its shadow
+   reaches past this band's short bottom padding; every band paints over the one before it, so this band sits above
+   the next one (z-index; the thanks band below is 1) and the shadow fades out over it instead of being cut off. */
+.h-story{z-index:2;background:var(--dawn);padding-block:clamp(48px,6vw,88px) clamp(12px,1.4vw,20px)}
+.h-story__g{display:grid;grid-template-columns:1.2fr 1fr;background:var(--white);border-radius:var(--r-lg);overflow:hidden;box-shadow:0 40px 80px -50px var(--navy-60)}
+.h-story__card{position:relative;padding:clamp(22px,3.6vw,52px)}
+.h-story__card>:last-child{margin-bottom:0}
+.h-story__first{font:800 clamp(.9rem,.8rem + .35vw,1.1rem)/1.4 var(--ui);letter-spacing:.02em;text-transform:uppercase;margin:0 0 18px}
+.h-story__pic{position:relative;margin:0;overflow:hidden}
+.h-story__pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.h-story__pic::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(180deg,transparent,var(--navy-60));pointer-events:none}
+.h-story__tag{z-index:1}
+.h-story__tag{position:absolute;left:18px;bottom:18px;right:18px;display:flex;justify-content:space-between;gap:10px;font:700 .8125rem/1.2 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--white)}
+
+/* 5 everyday thanks. The top padding is the small gap to the story card above, but never less than the height the
+   banner's tilt lifts its right corner (about 1% of the page width): the story band paints above this one and would
+   otherwise cover that corner. Below ~1300px wide the banner's shadow runs past this band's bottom padding into the
+   brands band: like the story band, it sits above the next band so the shadow is not cut off (1, under the story's 2). */
+.h-thanks{z-index:1;padding-block:clamp(14px,2vw,30px) clamp(40px,6vw,90px)}
+.h-thanks a,.h-thanks figure{display:block;margin:0;border-radius:var(--r-lg);overflow:hidden;box-shadow:0 40px 80px -46px var(--navy-75);rotate:-1.2deg;transition:rotate .6s var(--spring)}
+.h-thanks figure:hover{rotate:0deg}
+.h-thanks img{width:100%}
+
+/* 6 brands: Nova's own brands in two moving rows */
+.h-brands__hd{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.h-brands{overflow:hidden}
+/* the rows clip (overflow + the side fade mask) at their box: the bottom padding is deep enough for the tiles' shadow
+   (0 24px 40px -30px) to fade out inside it; the negative margin gives the extra 40px back, so nothing moves */
+.h-brands__rows{display:grid;gap:18px;overflow:hidden;padding:12px 0 70px;margin-bottom:-40px;mask-image:linear-gradient(90deg,transparent,var(--night) 8%,var(--night) 92%,transparent)}
+.mq{display:flex;width:max-content;gap:18px;animation:mq var(--dur,46s) linear infinite}
+.mq--rev{animation-direction:reverse}
+.h-brands__rows:hover .mq,.h-brands__rows:focus-within .mq{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(calc(-50% - 9px))}}
+.bt{position:relative;flex:none;width:clamp(210px,20vw,290px);border-radius:22px;overflow:hidden;background:var(--white);text-decoration:none;box-shadow:0 24px 40px -30px var(--navy-60);transition:transform .5s var(--out)}
+.bt img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .8s var(--out)}
+.bt a{display:block;color:inherit;text-decoration:none}
+.bt__c{padding:14px 16px 18px}
+.bt b{display:block;font:800 1rem/1.1 var(--disp);text-transform:uppercase;margin-bottom:4px}
+.bt span{display:block;font-size:.95rem;line-height:1.35;color:var(--ink-2)}
+.bt:hover{transform:translateY(-6px) rotate(-1deg)}
+.bt:hover img{transform:scale(1.05)}
+
+/* 7 points & perks: sunrise */
+.h-perks{position:relative;overflow:hidden;text-align:center}
+.h-perks__sun{position:absolute;left:50%;bottom:-62%;width:min(1400px,170vw);aspect-ratio:1;translate:-50% var(--py,0px);border-radius:50%;background:repeating-radial-gradient(circle,var(--sun-1) 0 6%,var(--sun-2) 6% 12%,var(--sun-3) 12% 18%);z-index:-1;opacity:.95}
+.h-perks__sun::after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(var(--white-18) 0 3deg,transparent 3deg 10deg);animation:rays 60s linear infinite}
+.h-perks .h1{max-width:16ch;margin-inline:auto}
+.h-perks__sub{font:700 clamp(1rem,1.4vw,1.3rem)/1.3 var(--ui);margin:18px auto 30px;max-width:36ch}
+.h-perks__states{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:26px}
+.h-perks__states .chip{background:var(--white-55);border-color:var(--navy)}
+
+/* 8 find us: the Northeast at night */
+.h-find__g{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+.h-find__g>.map{position:sticky;top:calc(var(--hh) + 24px)}
+.map{position:relative;aspect-ratio:var(--ar,1);width:100%}
+.map svg.map__s{width:100%;height:100%;overflow:visible}
+.map__st{fill:var(--white-04);stroke:color-mix(in srgb,var(--muted-on-dark) 35%,transparent);stroke-width:1;vector-effect:non-scaling-stroke;transition:fill .4s}
+.map__st.has{fill:var(--lime-12);stroke:var(--lime-60)}
+.map__lbl{font:700 11px var(--ui);letter-spacing:.12em;fill:var(--muted-on-dark);text-transform:uppercase}
+.pin{position:absolute;left:var(--x);top:var(--y);translate:-50% -50%;width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;color:var(--lime);display:grid;place-items:center}
+.pin svg{width:30px;height:30px;filter:drop-shadow(0 0 10px var(--lime-90));transition:scale .5s var(--spring),rotate .8s var(--out)}
+.pin::after{content:"";position:absolute;inset:6px;border-radius:50%;border:1px solid var(--lime-60);animation:pinring 2.6s var(--out) infinite;animation-delay:var(--d,0s)}
+@keyframes pinring{from{scale:.4;opacity:1}to{scale:2.2;opacity:0}}
+.pin.on svg,.pin:hover svg,.pin:focus-visible svg{scale:1.5;rotate:45deg}
+.pin__t{position:absolute;left:50%;bottom:100%;translate:-50% -4px;white-space:nowrap;padding:5px 10px;border-radius:var(--r-pill);background:var(--white);color:var(--navy);font:700 .8125rem/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;opacity:0;transition:opacity .25s,translate .35s var(--out);pointer-events:none}
+.pin.on .pin__t,.pin:hover .pin__t,.pin:focus-visible .pin__t{opacity:1;translate:-50% -10px}
+.stl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:10px}
+.stl li{border-radius:18px;background:var(--white-05);border:1px solid var(--line-on-dark);transition:background .3s,border-color .3s}
+.stl li.on{background:var(--lime-10);border-color:var(--lime-60)}
+.stl__h{display:grid;grid-template-columns:1fr auto;gap:8px 14px;align-items:center;padding:16px 18px 10px}
+.stl__h b{font:800 1.05rem/1.1 var(--disp);text-transform:uppercase;color:var(--white)}
+.stl__m{grid-column:1/-1;font-size:.95rem;line-height:1.45;color:var(--muted-on-dark)}
+.stl__h .open-dot{justify-self:end;text-align:right;color:var(--text-on-dark)}
+.stl__a{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0 18px 16px}
+.stl__a a{font-size:.85rem}
+
+/* 9 stars of the northeast */
+.h-stars{position:relative;overflow:hidden}
+.h-stars__bg{position:absolute;inset:0;z-index:-1}
+.h-stars__bg img{width:100%;height:100%;object-fit:cover;object-position:50% 100%}
+.h-stars__hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:24px;margin-bottom:40px}
+.h-stars__score{display:flex;align-items:center;gap:18px}
+.h-stars__score b{font:900 clamp(3.6rem,7vw,6.4rem)/.8 var(--disp);color:var(--lime)}
+.h-stars__score>span{display:grid;gap:6px;font:700 .8125rem/1.2 var(--ui);letter-spacing:.08em;text-transform:uppercase}
+.five{display:flex;gap:4px;color:var(--lime)}
+.five svg{width:20px;height:20px}
+.five--g i{display:block;width:20px;height:20px;font-size:0;background:currentColor;-webkit-mask:url(../brand/star.svg) center/contain no-repeat;mask:url(../brand/star.svg) center/contain no-repeat}
+.rvw{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.rvw__c{flex:0 0 min(380px,82vw);scroll-snap-align:start;margin:0;padding:26px;border-radius:22px;background:var(--navy-55);border:1px solid var(--line-on-dark);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:grid;gap:16px;align-content:start}
+.rvw__c blockquote{margin:0}
+.rvw__c p{margin:0;font-size:1.08rem;line-height:1.55}
+.rvw__c footer{font:700 .8125rem/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--muted-on-dark)}
+.rvw__nav{display:flex;gap:10px}
+.rnd{width:50px;height:50px;border-radius:50%;border:1px solid currentColor;background:transparent;cursor:pointer;display:grid;place-items:center;transition:background .25s,color .25s}
+.rnd svg{width:18px;height:18px}
+.rnd:hover{background:var(--lime);color:var(--navy);border-color:var(--lime)}
+
+/* 10 read up */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:clamp(18px,2vw,28px)}
+.card{position:relative;display:grid;grid-template-rows:auto 1fr;border-radius:24px;overflow:hidden;background:var(--white);text-decoration:none;box-shadow:0 30px 50px -40px var(--navy-70);transition:transform .5s var(--out),box-shadow .5s var(--out)}
+.card__i{aspect-ratio:16/10;overflow:hidden;background:var(--sky)}
+.card__i img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--out)}
+.card__b{padding:20px 22px 24px;display:grid;gap:10px;align-content:start}
+.card__k{font:700 .8125rem/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;color:var(--field)}
+.card__t{font:800 1.12rem/1.18 var(--disp);text-transform:uppercase;margin:0}
+.card__x{font-size:.98rem;line-height:1.5;color:var(--ink-2);margin:0}
+.card:hover{transform:translateY(-6px)}
+.card:hover .card__i img{transform:scale(1.06)}
+
+/* 11 sign-off */
+.h-up{text-align:center;overflow:hidden}
+.h-up .mega{display:flex;flex-wrap:wrap;justify-content:center;gap:.2em .35em;align-items:center}
+.h-up__star{width:clamp(60px,8vw,120px);color:var(--lime);display:inline-block;animation:starspin 18s linear infinite}
+
+@media (max-width:56.1875rem){
+  .h-hero__t>div{max-width:100%}
+  .h-hero__star{left:51.7%;top:24%}
+  .h-hero__scrim{background:linear-gradient(0deg,var(--navy-92) 0%,var(--navy-55) 45%,var(--navy-10) 75%)}
+  .h-hero{align-items:flex-end}
+  .h-hero__t{padding-bottom:110px}
+  .h-cats__g,.h-story__g,.h-find__g,.h-brands__hd{grid-template-columns:1fr}
+  .h-find__g>.map{position:relative;top:auto}
+  .stl__h{grid-template-columns:1fr}
+  .stl__h .open-dot{justify-self:start;text-align:left}
+  .h-story__pic{order:-1}
+  /* the stacked card's shadow is tighter, to suit the small gap to the banner below */
+  .h-story__g{box-shadow:0 24px 44px -28px var(--navy-60)}
+  .h-cats__stage{max-width:26.25rem;order:-1}
+  .h-cats__l a{font-size:clamp(1.4rem,6vw,2rem)}
+  .h-story__pic{aspect-ratio:16/10}
+  .h-perks__sun{bottom:-30%}
+}
+@media (max-width:37.4375rem){
+  /* 380px wide at this aspect ratio is 681px tall: never shorter than the hero's 680px */
+  .h-hero__canvas{width:max(100vw,100svh * .5581,380px);aspect-ratio:1536/2752}
+  .h-hero__pause{bottom:90px}
+}

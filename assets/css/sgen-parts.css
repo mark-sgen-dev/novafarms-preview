@@ -1,0 +1,31 @@
+/* Nova Farms in the standard page structure. The design's own rules draw everything; these few only keep a part looking
+   as it did now that it stands somewhere else or is written with another tag. */
+
+/* header menu: each item is a link, and its toggle lies over the arrow the link already draws, so nothing new is seen */
+.nav>ul>li{display:flex}
+.nav__a{text-align:center}
+.nav .sgs-toggle{position:relative;z-index:1;flex:none;width:28px;height:44px;margin:0 0 0 -28px;padding:0;border:0;background:none;color:inherit;cursor:pointer}
+.nav__a:has(+.sgs-toggle:hover){background:var(--white-10)}
+.nav__a:has(+.sgs-toggle:hover)::after{transform:none}
+
+/* the search box stands in the header now, and does not take the header's colour with it */
+.hd>.srch{color:var(--ink)}
+
+/* the quick bar stands in the footer now: the footer is lifted to where the bar was, over the page and under the header */
+.ft{z-index:55}
+
+/* a closed phone menu is unseen by the design's own rule; `hidden` must not also take away the slide and the focus */
+.dr[hidden]{display:block}
+
+/* phone menu: Learn, Visit Us, Rewards and About are <details>. They fold as the design's own rows do */
+summary.dr__row{list-style:none}
+summary.dr__row::-webkit-details-marker{display:none}
+.dr__acc details>.dr__links{min-height:0;overflow:hidden;padding-bottom:0}
+.dr__acc details>.dr__links>li:last-child{padding-bottom:14px}
+.dr__acc details::details-content{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s var(--out),visibility 0s linear .45s,content-visibility .45s allow-discrete}
+.dr__acc details[open]::details-content{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s var(--out),visibility 0s,content-visibility .45s allow-discrete}
+.nfm .dr.open .dr__acc>nav>.dr__grp2:nth-child(1){animation-delay:.3s}
+.nfm .dr.open .dr__acc>nav>.dr__grp2:nth-child(2){animation-delay:.34s}
+.nfm .dr.open .dr__acc>nav>.dr__grp2:nth-child(3){animation-delay:.38s}
+.nfm .dr.open .dr__acc>nav>.dr__grp2:nth-child(4){animation-delay:.42s}
+@media (prefers-reduced-motion:reduce){.dr__acc details::details-content,.dr__acc details[open]::details-content{transition:none}}

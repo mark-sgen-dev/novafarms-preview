@@ -1,0 +1,8 @@
+# Design preview build: not for indexing. Every page also carries <meta name="robots" content="noindex, nofollow">.
+User-agent: *
+Disallow: /
+
+# Production robots.txt (on novafarms.com) should read:
+# User-agent: *
+# Allow: /
+# Sitemap: https://novafarms.com/sitemap.xml
